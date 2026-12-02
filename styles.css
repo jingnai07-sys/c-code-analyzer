@@ -919,17 +919,9 @@ iframe {
   margin-bottom: 35px;
 }
 
-.page-title {
-  font-size: 2.2rem;
-  color: #4dd0e1;
-  letter-spacing: 2px;
-  margin-bottom: 5px;
-}
 
-.page-subtitle {
-  color: #b0bec5;
-  font-size: 0.95rem;
-}
+
+
 
 /* 2カラムグリッド（PCは横並び、スマホは縦並び） */
 .character-grid {
