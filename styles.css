@@ -920,7 +920,14 @@ iframe {
 }
 
 
-
+.page-title {
+  font-size: 4.5rem;     
+  font-weight: bold;
+  font-style: italic;      
+  color: #000000;        
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
 
 
 /* 2カラムグリッド（PCは横並び、スマホは縦並び） */
