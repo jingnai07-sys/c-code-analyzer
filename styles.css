@@ -956,7 +956,7 @@ iframe {
 }
 
 .char-card:hover {
-  border-color: #4dd0e1;
+  border-color: #00a3af;
   transform: translateY(-4px);
 }
 
@@ -965,7 +965,7 @@ iframe {
   width: 280px;               
   height: 280px;              
   background-color: #161819;
-  border: 3px solid #4dd0e1;
+  border: 3px solid #00a3af;
   border-radius: 12px;        
   overflow: hidden;
   display: flex;
@@ -990,7 +990,7 @@ iframe {
 .pose-btn {
   background-color: #2c3539;
   color: #cfd8dc;
-  border: 1px solid #4dd0e1;
+  border: 1px solid #00a3af;
   padding: 6px 16px;
   border-radius: 20px;
   font-size: 0.85rem;
@@ -1003,7 +1003,7 @@ iframe {
 }
 
 .pose-btn.active {
-  background-color: #4dd0e1;
+  background-color: #00a3af;
   color: #161819;
   font-weight: bold;
 }
@@ -1017,7 +1017,7 @@ iframe {
 .char-role {
   display: inline-block;
   background-color: rgba(77, 208, 225, 0.15);
-  color: #4dd0e1;
+  color: #00a3af;
   font-size: 0.8rem;
   padding: 3px 12px;
   border-radius: 12px;
@@ -1034,7 +1034,7 @@ iframe {
 /* セリフ吹き出し */
 .char-speech {
   background-color: #262b2e;
-  border-left: 4px solid #4dd0e1;
+  border-left: 4px solid #00a3af;
   padding: 12px 15px;
   border-radius: 0 8px 8px 0;
   font-size: 0.95rem;
