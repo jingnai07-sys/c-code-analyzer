@@ -41,30 +41,8 @@
         </div>
       
         <div class="character-grid">
-          <!-- キャラクター1：誠 -->
-          <div class="char-card">
-            <div class="char-img-box">
-              <img id="img-makoto" src="../makoto.png" alt="誠のイラスト">
-            </div>
-            
-            <!-- 表情切り替えボタン -->
-            <div class="pose-buttons">
-              <button class="pose-btn active" onclick="changePose('makoto', '../makoto.png', this)">通常</button>
-              <button class="pose-btn" onclick="changePose('makoto', '../makoto2.png', this)">別ポーズ</button>
-            </div>
-      
-            <div class="char-info">
-              <span class="char-role">ナビゲーター</span>
-              <h2 class="char-name">誠（マコト）</h2>
-              <div class="char-speech">
-                「C言語の基礎から一緒に頑張ろう！わからない時はいつでも聞いてね。」
-              </div>
-              <ul class="char-profile">
-                <li><strong>役割：</strong>ツールの案内・初心者サポート</li>
-                <li><strong>得意分野：</strong>基本構文・条件分岐（if文）</li>
-              </ul>
-            </div>
-          </div>
+     
+          
       
           <!-- キャラクター2：いさおゴリラ -->
           <div class="char-card">
@@ -107,6 +85,17 @@
           // 押されたボタンに active クラスをつける
           btnElement.classList.add('active');
         }
+
+    //ハンバーガボタン
+    const hamburger = document.getElementById('js-hamburger');
+    const nav = document.getElementById('js-nav');
+
+    if (hamburger && nav) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('is-active');
+        nav.classList.toggle('is-active');
+      });
+    }
       </script>
 </body>
 </html>
