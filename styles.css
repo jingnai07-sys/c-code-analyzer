@@ -921,6 +921,7 @@ iframe {
 
 
 .character-title {
+  font-family: "Fira Code", monospace, sans-serif;
   font-size: 3.5rem;      /* お好みのサイズに調整してください */
   font-weight: bold;
   font-style: italic;     /* 斜体を残したい場合はこのまま、普通の文字にするなら消してOK */
