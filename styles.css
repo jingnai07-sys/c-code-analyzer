@@ -920,16 +920,13 @@ iframe {
 }
 
 
-/* .page-title がついた h1 だけ白い線を消す */
-h1.page-title {
-  border-bottom: none !important;
-  text-decoration: none !important;
-}
-
-h1.page-title::after,
-h1.page-title::before {
-  display: none !important;
-  content: none !important;
+.character-title {
+  font-size: 3.5rem;      /* お好みのサイズに調整してください */
+  font-weight: bold;
+  font-style: italic;     /* 斜体を残したい場合はこのまま、普通の文字にするなら消してOK */
+  color: #000000;         /* 黒色（白にしたい場合は #ffffff） */
+  letter-spacing: 2px;
+  margin-bottom: 5px;
 }
 
 
