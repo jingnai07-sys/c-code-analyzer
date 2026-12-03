@@ -28,6 +28,13 @@ function resetCode() {
   document.getElementById('variableState').innerHTML = '';
   document.getElementById('flowchartResult').textContent = '';
   document.getElementById('hintResult').innerHTML = '';
+
+  //キャラクター表示用
+  talkStep = 0;
+  document.getElementById('speech-step').textContent = '待機中';
+  document.getElementById('guide-char-img').src = 'isaogorira1.png';
+  document.getElementById('char-message').innerHTML = 'リセットしたべ！新しいコードを入力するんだべ';
+
 }
 
 function loadSample(type) {
@@ -811,6 +818,133 @@ function analyzeCode(doScroll) {
     ? hints.join('') +
       `<div class="hint"><b>見方のコツ</b><br>ヒントは答えそのものではなく、<span class="highlight">どこを疑うべきか</span> を示しています。まずは強調された行と、その一つ前の行も一緒に確認してみましょう。</div>`
     : `<div class="hint"><b>大きなミスは見つかっていません。</b><br>次は、変数の値がどう変わるか、条件式がどんな場合に真になるかを自分の言葉で説明できるか試してみましょう。</div>`;
+
+  //キャラクター表示のため追加
+  latestSummaryData = createCharSummaryData(code, flowchart, hints, variableOrder);
+  if (doScroll) {
+    //解析ボタンが押されたときキャラ要約表示する
+    talkStep = 0;
+    talkCharacter(true);
+  }
+} //analyzeCodeの終わり
+
+
+
+
+// キャラクターガイド機能
+
+let talkStep = 0; // 0:要約, 1:フローの流れ, 2:ミス・ヒント
+let latestSummaryData = {
+  summary: '',
+  flow: '',
+  hint: '',
+  hasError: false
+};
+
+// 解析結果よりキャラクターセリフ3パターン生成
+function createCharSummaryData(code, flowchartHtmlArray, hintsHtmlArray, varList) {
+  // 1　要約の生成
+  let features = [];
+  if (/for\s*\(|while\s*\(/.test(code)) features.push('繰り返し処理');
+  if (/if\s*\(|switch\s*\(/.test(code)) features.push('条件分岐');
+  if (/\[.*\]/.test(code)) features.push('配列');
+  if (/scanf\s*\(/.test(code)) features.push('キーボード入力');
+  if (/printf\s*\(/.test(code)) features.push('画面出力');
+
+  let summaryText = '';
+  if (!code.trim()) {
+    summaryText = 'コードが空っぽだウホ！上の枠にC言語のコードを書いてくれ！';
+  } else if (features.length === 0) {
+    summaryText = '【① コードの要約】<br>変数の宣言や計算を行う、基本のシンプルなプログラムだウホ！';
+  } else {
+    const varInfo = varList.length > 0 ? `（使う変数：<code>${varList.join(', ')}</code>）` : '';
+    summaryText = `【① コードの要約】<br>このプログラムは <strong>「${features.join('・')}」</strong> を使って動くぞ！${varInfo}<br>もう1回ワシを押すと、処理の流れを説明するウホ！`;
+  }
+
+  // 2. フローチャートの流れ生成
+  const tempDiv = document.createElement('div');
+  const flowSteps = flowchartHtmlArray
+    .filter(item => item.includes('flow-node'))
+    .map(nodeHtml => {
+      tempDiv.innerHTML = nodeHtml;
+      return tempDiv.textContent.trim();
+    });
+
+  let flowText = '';
+  if (flowSteps.length > 0) {
+    flowText = `【② 簡単なフローの流れ】<br>👉 <strong>${flowSteps.join(' ➔ ')}</strong><br>という順番で進むぞ！図で見たい時は「詳細を見る」を押すウホ！`;
+  } else {
+    flowText = '【② 簡単なフローの流れ】<br>まだ流れを読み取れなかったウホ。コードを確認してみてくれ！';
+  }
+
+  // 3. ミスヒント生成
+  let hintText = '';
+  const hasError = hintsHtmlArray.length > 0;
+  if (hasError) {
+    // 警告メッセージを抜き出しキャラ風に伝える
+    tempDiv.innerHTML = hintsHtmlArray[0];
+    const firstWarning = tempDiv.innerHTML;
+    hintText = `【③ ミス・ヒント発見！（全${hintsHtmlArray.length}件）】<br>むむっ！気になるところがあるウホ！<br>${firstWarning}<br><small>※全部のヒントは「詳細を見る」で確認できるぞ！</small>`;
+  } else {
+    hintText = '【③ ミス・ヒント】<br>大きな文法ミスは見当たらないウホ！見事なコードだ！<br>変数の値がどう変化するか追いかけてみよう！';
+  }
+
+  return { summary: summaryText, flow: flowText, hint: hintText, hasError: hasError };
+}
+
+// キャラクター画像かキャラに聞くボタンを押したときの処理
+function talkCharacter(skipAnalyze = false) {
+  const code = editor.getValue();
+  const msgBox = document.getElementById('char-message');
+  const stepTag = document.getElementById('speech-step');
+  const charImg = document.getElementById('guide-char-img');
+
+  if (!code.trim()) {
+    stepTag.textContent = '未入力';
+    msgBox.innerHTML = 'まずは上の黒い枠にC言語のコードを入力するウホ！（SAMPLEボタンでもOKだぞ）';
+    return;
+  }
+
+  // 直接キャラを押した場合まず最新のコードで解析
+  if (!skipAnalyze) {
+    analyzeCode(false);
+  }
+
+  //キャラの画像か解析のボタン押すと処理が変わるよ
+  if (talkStep === 0) {
+    stepTag.textContent = '1 / 3：コードの要約';
+    charImg.src = 'isaogorira1.png';
+    msgBox.innerHTML = latestSummaryData.summary;
+    talkStep = 1;
+  } else if (talkStep === 1) {
+    stepTag.textContent = '2 / 3：処理の流れ';
+    charImg.src = 'uses/isaogorira2.png'; // 別画像
+    msgBox.innerHTML = latestSummaryData.flow;
+    talkStep = 2;
+  } else {
+    stepTag.textContent = '3 / 3：ミス・ヒント';
+    // ミスがある時は驚き/別画像にする
+    charImg.src = latestSummaryData.hasError ? 'uses/isaogorira2.png' : 'isaogorira1.png';
+    msgBox.innerHTML = latestSummaryData.hint;
+    talkStep = 0; // 要約に戻る
+  }
+}
+
+// 詳細見るボタンでいつもの処理見れる
+function toggleDetails() {
+  const detailArea = document.getElementById('detail-area');
+  const btn = document.getElementById('toggle-detail-btn');
+
+  if (detailArea.style.display === 'none') {
+    //最新解析結果反映させておく
+    analyzeCode(false);
+    detailArea.style.display = 'flex';
+    btn.textContent = '🔼 詳細を閉じる';
+    detailArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    detailArea.style.display = 'none';
+    btn.textContent = '🔍 詳細を見る';
+  }
 }
 
 analyzeCode(false);

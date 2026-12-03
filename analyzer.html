@@ -113,22 +113,54 @@ int main(void){
           </div>
         </section>
 
-        <section class="section">
-          <h2>コードと説明</h2>
-          <div id="codePreview" class="code-preview"></div>
-          <div id="variableState" class="variable-area"></div>
-        </section>
+        
+    <section class="section game-guide-section">
+      <div class="guide-main">
+        <!-- クリックキャラクター画像 -->
+        <div class="guide-char-wrapper" onclick="talkCharacter()" title="クリックして解説を聞く！">
+          <img id="guide-char-img" src="isaogorira1.png" alt="解説キャラ">
+          <span class="click-badge"> 押して解説！</span>
+        </div>
 
-        <section class="section">
-          <h2>疑似フローチャート</h2>
-          <div id="flowchartResult" class="flowchart-box"></div>
-        </section>
-
-        <section class="section">
-          <h2>ミス・ヒント</h2>
-          <div id="hintResult" class="result-block"></div>
-        </section>
+        <!-- セリフウィンドウ -->
+        <div class="guide-speech-box">
+          <div class="speech-header">
+            <span class="char-tag">局長・近藤 勇</span>
+            <span id="speech-step" class="step-tag">待機中</span>
+          </div>
+          <div id="char-message" class="speech-text">
+            コードを入力したら、ワシ（キャラ画像）をクリックするウホ！<br>
+            プログラムの要約・フローの流れ・ミスのヒントを教えてやるぞ！
+          </div>
+          
+          <!-- キャラに聞くぼたん、詳細ボタン -->
+          <div class="guide-actions">
+            <button type="button" class="game-btn primary" onclick="talkCharacter()">　キャラに聞く（次へ）</button>
+            <button type="button" id="toggle-detail-btn" class="game-btn secondary" onclick="toggleDetails()"> 詳細を見る</button>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- もともとの機能最初は隠す -->
+    <div id="detail-area" style="display: none;">
+      <section class="section">
+        <h2>コードと説明</h2>
+        <div id="codePreview" class="code-preview"></div>
+        <div id="variableState" class="variable-area"></div>
+      </section>
+
+      <section class="section">
+        <h2>疑似フローチャート</h2>
+        <div id="flowchartResult" class="flowchart-box"></div>
+      </section>
+
+      <section class="section">
+        <h2>ミス・ヒント</h2>
+        <div id="hintResult" class="result-block"></div>
+      </section>
+    </div>
+
 
       <footer class="footer">
         <a href="#" class="footer__logo">
