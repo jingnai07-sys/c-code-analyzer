@@ -704,6 +704,9 @@ iframe {
   height: auto;
 }
 
+.use{
+  font-size: 80px;
+}
 /* 使い方ページのメインエリア */
 .uses {
   width: 100%;
