@@ -853,12 +853,12 @@ function createCharSummaryData(code, flowchartHtmlArray, hintsHtmlArray, varList
 
   let summaryText = '';
   if (!code.trim()) {
-    summaryText = 'コードが空っぽだウホ！上の枠にC言語のコードを書いてくれ！';
+    summaryText = 'コードが空っぽだだべ！上の枠にC言語のコードを書いてくれべ！';
   } else if (features.length === 0) {
-    summaryText = '【① コードの要約】<br>変数の宣言や計算を行う、基本のシンプルなプログラムだウホ！';
+    summaryText = '【① コードの要約】<br>変数の宣言や計算を行う、基本のシンプルなプログラムだべ！';
   } else {
     const varInfo = varList.length > 0 ? `（使う変数：<code>${varList.join(', ')}</code>）` : '';
-    summaryText = `【① コードの要約】<br>このプログラムは <strong>「${features.join('・')}」</strong> を使って動くぞ！${varInfo}<br>もう1回ワシを押すと、処理の流れを説明するウホ！`;
+    summaryText = `【① コードの要約】<br>このプログラムは <strong>「${features.join('・')}」</strong> を使って動くべ。${varInfo}<br>もう一度オレを押すと、処理の流れを説明するべ！`;
   }
 
   // 2. フローチャートの流れ生成
@@ -872,9 +872,9 @@ function createCharSummaryData(code, flowchartHtmlArray, hintsHtmlArray, varList
 
   let flowText = '';
   if (flowSteps.length > 0) {
-    flowText = `【② 簡単なフローの流れ】<br>👉 <strong>${flowSteps.join(' ➔ ')}</strong><br>という順番で進むぞ！図で見たい時は「詳細を見る」を押すウホ！`;
+    flowText = `【② 簡単なフローの流れ】<br> <strong>${flowSteps.join(' ➔ ')}</strong><br>という順番で進む。図で見たい時は「詳細を見る」を押すべ！`;
   } else {
-    flowText = '【② 簡単なフローの流れ】<br>まだ流れを読み取れなかったウホ。コードを確認してみてくれ！';
+    flowText = '【② 簡単なフローの流れ】<br>まだ流れを読み取れない。コードの再確認が必要だべ。';
   }
 
   // 3. ミスヒント生成
@@ -884,9 +884,9 @@ function createCharSummaryData(code, flowchartHtmlArray, hintsHtmlArray, varList
     // 警告メッセージを抜き出しキャラ風に伝える
     tempDiv.innerHTML = hintsHtmlArray[0];
     const firstWarning = tempDiv.innerHTML;
-    hintText = `【③ ミス・ヒント発見！（全${hintsHtmlArray.length}件）】<br>むむっ！気になるところがあるウホ！<br>${firstWarning}<br><small>※全部のヒントは「詳細を見る」で確認できるぞ！</small>`;
+    hintText = `【③ ミスあり（全${hintsHtmlArray.length}件）】<br>むむっ。少々、気になるところがあるべ！<br>${firstWarning}<br><small>※全部のヒントは「詳細を見る」で確認するべ</small>`;
   } else {
-    hintText = '【③ ミス・ヒント】<br>大きな文法ミスは見当たらないウホ！見事なコードだ！<br>変数の値がどう変化するか追いかけてみよう！';
+    hintText = '【③ ミス・ヒント】<br>誤りは見当たらない。見事だべ！<br>変数の値がどう変化するか追いかけてみると良いべ！';
   }
 
   return { summary: summaryText, flow: flowText, hint: hintText, hasError: hasError };
@@ -901,7 +901,7 @@ function talkCharacter(skipAnalyze = false) {
 
   if (!code.trim()) {
     stepTag.textContent = '未入力';
-    msgBox.innerHTML = 'まずは上の黒い枠にC言語のコードを入力するウホ！（SAMPLEボタンでもOKだぞ）';
+    msgBox.innerHTML = 'まずは上の黒い枠にC言語のコードを入力するべ（SAMPLEでも良い）';
     return;
   }
 
@@ -939,11 +939,11 @@ function toggleDetails() {
     //最新解析結果反映させておく
     analyzeCode(false);
     detailArea.style.display = 'flex';
-    btn.textContent = '🔼 詳細を閉じる';
+    btn.textContent = '詳細を閉じる';
     detailArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else {
     detailArea.style.display = 'none';
-    btn.textContent = '🔍 詳細を見る';
+    btn.textContent = '詳細を見る';
   }
 }
 
