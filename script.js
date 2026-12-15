@@ -930,6 +930,57 @@ function talkCharacter(skipAnalyze = false) {
   }
 }
 
+// キャラ画像クリック時のランダムセリフ
+
+const charRandomLines = [
+  {
+    text: 'むっ、突然つつくなべ！……驚いたじゃないか。コードの調子はどうだ？',
+    img: 'uses/isaogorira2.png'
+  },
+  {
+    text: '【C言語豆知識】文の終わりのセミコロン（ ; ）は忘れるとエラーになるべ！刀の鞘（さや）と同じで、しっかり締めるのが大事だぞ！',
+    img: 'isaogorira1.png'
+  },
+  {
+    text: '新選組の鍛錬もプログラミングも、毎日の積み重ねが大切だべ！焦らず1行ずつ読み解くんだ！',
+    img: 'isaogorira1.png'
+  },
+  {
+    text: 'お腹が空いたべ……。和菓子ととろろ飯を食べたら、また修行再開だ！',
+    img: 'uses/isaogorira2.png'
+  },
+  {
+    text: '【C言語豆知識】<code>if (a = 5)</code> と書くと「代入」になってしまうべ！比べたい時は <code>==</code> と2つ並べるんだぞ！',
+    img: 'isaogorira1.png'
+  },
+  {
+    text: 'エラーが出ても落ち込むなべ！どこが間違っているか探すのも、立派な剣術（デバッグ）の修行だ！',
+    img: 'uses/isaogorira2.png'
+  }
+];
+
+let lastRandomIndex = -1; // 同じセリフが連続しないように記録
+
+function chatWithCharacter() {
+  const msgBox = document.getElementById('char-message');
+  const stepTag = document.getElementById('speech-step');
+  const charImg = document.getElementById('guide-char-img');
+
+  // 前回と違うランダムな番号を選ぶ
+  let randomIndex;
+  do {
+    randomIndex = Math.floor(Math.random() * charRandomLines.length);
+  } while (randomIndex === lastRandomIndex && charRandomLines.length > 1);
+  lastRandomIndex = randomIndex;
+
+  const selected = charRandomLines[randomIndex];
+
+  // 画面に反映（右上の表示も「雑談・豆知識」に変える）
+  stepTag.textContent = '雑談・豆知識';
+  charImg.src = selected.img;
+  msgBox.innerHTML = selected.text;
+}
+
 // 詳細見るボタンでいつもの処理見れる
 function toggleDetails() {
   const detailArea = document.getElementById('detail-area');
