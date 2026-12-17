@@ -930,58 +930,90 @@ function talkCharacter(skipAnalyze = false) {
   }
 }
 
-// キャラ画像クリック時のランダムセリフ
-
-const charRandomLines = [
+// キャラ画像クリック時のランダムセリフ 追加できる
+ 
+const characters = [
   {
-    text: 'むっ、突然つつくなべ！……驚いたじゃないか。コードの調子はどうだ？',
-    img: 'uses/isaogorira2.png'
+    id: 'kondo',
+    name: '局長・近藤 勇',
+    defaultImg: 'isaogorira1.png',
+    altImg: 'uses/isaogorira2.png',
+    greeting: 'コードを入力したら、「キャラに聞く」ボタンを押すべ！プログラムの要約と流れ、ミスのヒントを教えてやるぞ！',
+    lines: [
+      { text: 'むっ、突然つつくなべ！……驚いたじゃないか。コードの調子はどうだ？', img: 'uses/isaogorira2.png' },
+      { text: '【C言語豆知識】文の終わりのセミコロン（ ; ）は忘れるとエラーになるべ！刀の鞘と同じで、しっかり締めるのが大事だぞ！', img: 'isaogorira1.png' },
+      { text: '新選組の鍛錬もプログラミングも、毎日の積み重ねが大切だべ！焦らず1行ずつ読み解くんだ！', img: 'isaogorira1.png' },
+      { text: 'お腹が空いたべ……。和菓子ととろろ飯を食べたら、また修行再開だ！', img: 'uses/isaogorira2.png' },
+      { text: '【C言語豆知識】<code>if (a = 5)</code> と書くと「代入」になってしまうべ！比べたい時は <code>==</code> と2つ並べるんだぞ！', img: 'isaogorira1.png' },
+      { text: 'エラーが出ても落ち込むなべ！どこが間違っているか探すのも、立派な剣術（デバッグ）の修行だ！', img: 'uses/isaogorira2.png' }
+    ]
   },
+  // 山南用
+  /*
   {
-    text: '【C言語豆知識】文の終わりのセミコロン（ ; ）は忘れるとエラーになるべ！刀の鞘（さや）と同じで、しっかり締めるのが大事だぞ！',
-    img: 'isaogorira1.png'
-  },
-  {
-    text: '新選組の鍛錬もプログラミングも、毎日の積み重ねが大切だべ！焦らず1行ずつ読み解くんだ！',
-    img: 'isaogorira1.png'
-  },
-  {
-    text: 'お腹が空いたべ……。和菓子ととろろ飯を食べたら、また修行再開だ！',
-    img: 'uses/isaogorira2.png'
-  },
-  {
-    text: '【C言語豆知識】<code>if (a = 5)</code> と書くと「代入」になってしまうべ！比べたい時は <code>==</code> と2つ並べるんだぞ！',
-    img: 'isaogorira1.png'
-  },
-  {
-    text: 'エラーが出ても落ち込むなべ！どこが間違っているか探すのも、立派な剣術（デバッグ）の修行だ！',
-    img: 'uses/isaogorira2.png'
+    id: 'makoto',
+    name: '誠（マコト）',
+    defaultImg: 'makoto.png',
+    altImg: 'makoto2.png',
+    greeting: 'こんにちは！コードを入力したら「キャラに聞く」を押してね！一緒に読み解こう！',
+    lines: [
+      { text: 'わからないことがあったら、いつでも「詳細を見る」で1行ずつ確認してみてね。', img: 'makoto.png' },
+      { text: 'for文が二重になっているときは、外側のループが1回まわる間に内側が全部まわるんだよ！', img: 'makoto2.png' }
+    ]
   }
+  */
 ];
 
-let lastRandomIndex = -1; // 同じセリフが連続しないように記録
+let currentChar = null;
+let lastRandomIndex = -1;
 
-function chatWithCharacter() {
-  const msgBox = document.getElementById('char-message');
-  const stepTag = document.getElementById('speech-step');
-  const charImg = document.getElementById('guide-char-img');
+// 更新時にランダムでキャラを選ぶ
+function initRandomCharacter() {
+  const index = Math.floor(Math.random() * characters.length);
+  currentChar = characters[index];
 
-  // 前回と違うランダムな番号を選ぶ
-  let randomIndex;
-  do {
-    randomIndex = Math.floor(Math.random() * charRandomLines.length);
-  } while (randomIndex === lastRandomIndex && charRandomLines.length > 1);
-  lastRandomIndex = randomIndex;
+  // ガイドエリアの見た目を選ばれたキャラに変更
+  const imgEl = document.getElementById('guide-char-img');
+  const tagEl = document.querySelector('.char-tag');
+  const msgEl = document.getElementById('char-message');
 
-  const selected = charRandomLines[randomIndex];
-
-  // 画面に反映（右上の表示も「雑談・豆知識」に変える）
-  stepTag.textContent = '雑談・豆知識';
-  charImg.src = selected.img;
-  msgBox.innerHTML = selected.text;
+  if (imgEl) imgEl.src = currentChar.defaultImg;
+  if (tagEl) tagEl.textContent = currentChar.name;
+  if (msgEl) msgEl.innerHTML = currentChar.greeting;
 }
 
-// 詳細見るボタンでいつもの処理見れる
+// キャラ画像クリック時の処理
+function chatWithCharacter() {
+  if (!currentChar) initRandomCharacter();
+  document.getElementById('vn-overlay').classList.remove('is-hidden');
+  nextGameDialogue();
+}
+
+// セリフのランダム化
+function nextGameDialogue() {
+  const lines = currentChar.lines;
+  let randomIndex;
+  do {
+    randomIndex = Math.floor(Math.random() * lines.length);
+  } while (randomIndex === lastRandomIndex && lines.length > 1);
+  lastRandomIndex = randomIndex;
+
+  const selected = lines[randomIndex];
+
+  document.getElementById('vn-char-name').textContent = currentChar.name;
+  document.getElementById('vn-char-img').src = selected.img;
+  document.getElementById('vn-dialogue-text').innerHTML = selected.text;
+}
+
+//セリフウィンドウを閉じる
+function closeGameDialogue() {
+  document.getElementById('vn-overlay').classList.add('is-hidden');
+}
+
+//ページ更新するとランダム初期化
+initRandomCharacter();
+
+// 詳細で見る
 function toggleDetails() {
   const detailArea = document.getElementById('detail-area');
   const btn = document.getElementById('toggle-detail-btn');

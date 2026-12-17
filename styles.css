@@ -830,6 +830,122 @@ hr {
   gap: 20px;
 }
 
+/*キャラの会話用*/
+.vn-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55); 
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 35px;
+  cursor: pointer;
+}
+
+.vn-overlay.is-hidden {
+  display: none !important;
+}
+
+/* 立ち絵*/
+.vn-char-img {
+  position: fixed;
+  left: 4%;
+  bottom: 0;
+  width: 280px;
+  max-height: 75vh;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 10000;
+  filter: drop-shadow(6px 0 0 #4dd0e1); /*影 */
+  animation: vnSlideUp 0.25s ease-out;
+}
+
+@keyframes vnSlideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 吹き出し全体位置 */
+.vn-dialogue-wrap {
+  position: relative;
+  width: min(720px, 90vw);
+  margin-left: 180px; /* 立ち絵と被らないように*/
+  z-index: 10001;
+  cursor: pointer;
+}
+
+/* 名前 */
+.vn-name-plate {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #111111;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  padding: 6px 26px;
+  border: 4px solid #111111;
+  transform: skewX(-12deg) rotate(-2deg);
+  margin-left: 20px;
+  margin-bottom: -14px; 
+  position: relative;
+  z-index: 2;
+  box-shadow: 4px 4px 0 #4dd0e1;
+}
+
+/* セリフ本体*/
+.vn-text-box {
+  background-color: #0e1012;
+  color: #ffffff;
+  border: 5px solid #ffffff;
+  padding: 28px 34px 18px;
+  transform: skewX(-8deg) rotate(-1deg);
+  box-shadow: 8px 8px 0 #4dd0e1;
+  position: relative;
+}
+
+.vn-dialogue-text {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  font-weight: bold;
+  transform: skewX(8deg); /* 文字だけ傾き */
+  min-height: 60px;
+}
+
+.vn-guide-hint {
+  text-align: right;
+  font-size: 0.78rem;
+  color: #4dd0e1;
+  margin-top: 8px;
+  transform: skewX(8deg);
+  animation: blinkHint 1.2s infinite;
+}
+
+@keyframes blinkHint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* スマホ*/
+@media (max-width: 700px) {
+  .vn-char-img {
+    width: 170px;
+    left: 2%;
+    bottom: 150px;
+  }
+  .vn-dialogue-wrap {
+    margin-left: 0;
+    width: 92vw;
+  }
+  .vn-text-box {
+    padding: 22px 20px 14px;
+  }
+  .vn-dialogue-text {
+    font-size: 1rem;
+  }
+}/*ここまでキャラの会話用*/
+
 /*use.html*/
 /* 画像や動画が画面幅を超えないようにする */
 img,
