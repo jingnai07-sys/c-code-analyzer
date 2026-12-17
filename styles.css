@@ -888,7 +888,7 @@ hr {
   display: inline-block;
   background-color: #ffffff;
   color: #111111;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif; /* */
+  font-family: "BIZ UDPGothic", "UD デジタル 教科書体 NK-R", "Meiryo", sans-serif; /*UDP */
   font-weight: 900;
   font-size: 1.25rem;
   letter-spacing: 3px;
@@ -942,6 +942,7 @@ hr {
   line-height: 1.75;
   font-weight: bold;
   min-height: 60px;
+  font-family: "BIZ UDPGothic", "UD デジタル 教科書体 NK-R", "Meiryo", sans-serif; /*udp*/
 }
 
 .vn-guide-hint {
