@@ -185,20 +185,24 @@ int main(void){
     <script src="./vendor/codemirror/addon/hint/show-hint.min.js"></script>
     <script src="./script.js"></script>
   </body>
-  <!-- ゲーム風会話 -->
+ <!-- ゲーム風会話 -->
 <div id="vn-overlay" class="vn-overlay is-hidden" onclick="closeGameDialogue()">
-  <!-- 画面左下キャラクター立ち絵 -->
-  <img id="vn-char-img" class="vn-char-img" src="" alt="キャラクター立ち絵">
+  <!-- 画像とふき出し近づけるために -->
+  <div class="vn-stage" onclick="event.stopPropagation(); nextGameDialogue();">
+    <!-- キャラクター立ち絵 -->
+    <img id="vn-char-img" class="vn-char-img" src="" alt="キャラクター立ち絵">
 
-  <!-- 吹き出しボックス -->
-  <div class="vn-dialogue-wrap" onclick="event.stopPropagation(); nextGameDialogue();">
-    <!-- 名前プレート -->
-    <div id="vn-char-name" class="vn-name-plate">近藤 勇</div>
-    
-    <!-- セリフ本体 -->
-    <div class="vn-text-box">
-      <p id="vn-dialogue-text" class="vn-dialogue-text"></p>
-      <div class="vn-guide-hint">▼ クリックで次へ / 外側で閉じる</div>
+    <!-- セリフウィンドウ -->
+    <div class="vn-dialogue-wrap">
+      <!-- 名前プレート -->
+      <div id="vn-char-name" class="vn-name-plate">局長・近藤 勇</div>
+      
+      <!-- セリフ本体 -->
+      <div class="vn-text-box">
+        <div class="vn-makoto-bg">誠</div> <!-- 背景にうっすら浮かぶ「誠」 -->
+        <p id="vn-dialogue-text" class="vn-dialogue-text"></p>
+        <div class="vn-guide-hint">▼ クリックで次へ / 外側で閉じる</div>
+      </div>
     </div>
   </div>
 </div>

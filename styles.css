@@ -830,16 +830,16 @@ hr {
   gap: 20px;
 }
 
-/*キャラの会話用*/
+
 .vn-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.55); 
+  background-color: rgba(0, 0, 0, 0.6);
   z-index: 9999;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 35px;
+  padding: 0 20px 30px;
   cursor: pointer;
 }
 
@@ -847,78 +847,110 @@ hr {
   display: none !important;
 }
 
+/* キャラと吹き出しまとめ */
+.vn-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(920px, 100%);
+  position: relative;
+  cursor: pointer;
+}
+
 /* 立ち絵*/
 .vn-char-img {
-  position: fixed;
-  left: 4%;
-  bottom: 0;
-  width: 280px;
-  max-height: 75vh;
+  width: 260px;
+  max-height: 70vh;
   object-fit: contain;
+  margin-right: -35px;   /* 吹き出しとの距離を縮める */
+  margin-bottom: -10px;
+  z-index: 3;            /* 吹き出しより手前に表示 */
   pointer-events: none;
-  z-index: 10000;
-  filter: drop-shadow(6px 0 0 #4dd0e1); /*影 */
+  filter: drop-shadow(4px 4px 0 #4dd0e1);
   animation: vnSlideUp 0.25s ease-out;
 }
 
 @keyframes vnSlideUp {
-  from { transform: translateY(30px); opacity: 0; }
+  from { transform: translateY(25px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* 吹き出し全体位置 */
+/* 吹き出しエリア */
 .vn-dialogue-wrap {
+  flex: 1;
+  min-width: 0;
   position: relative;
-  width: min(720px, 90vw);
-  margin-left: 180px; /* 立ち絵と被らないように*/
-  z-index: 10001;
-  cursor: pointer;
+  z-index: 2;
 }
 
-/* 名前 */
+/* 名前プレート*/
 .vn-name-plate {
   display: inline-block;
   background-color: #ffffff;
   color: #111111;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif; /* */
   font-weight: 900;
   font-size: 1.25rem;
-  letter-spacing: 1px;
-  padding: 6px 26px;
-  border: 4px solid #111111;
-  transform: skewX(-12deg) rotate(-2deg);
-  margin-left: 20px;
-  margin-bottom: -14px; 
+  letter-spacing: 3px;
+  padding: 6px 26px 6px 38px;
+  border: 3px solid #111111;
+  border-bottom: none;
+  box-shadow: 0 0 0 2px #4dd0e1;
+  margin-left: 25px;
   position: relative;
-  z-index: 2;
-  box-shadow: 4px 4px 0 #4dd0e1;
+  z-index: 4;
 }
 
-/* セリフ本体*/
+/* セリフ本体 */
 .vn-text-box {
+  position: relative;
   background-color: #0e1012;
   color: #ffffff;
-  border: 5px solid #ffffff;
-  padding: 28px 34px 18px;
-  transform: skewX(-8deg) rotate(-1deg);
-  box-shadow: 8px 8px 0 #4dd0e1;
-  position: relative;
+  border: 3px solid #ffffff;
+  outline: 2px solid #4dd0e1;
+  border-radius: 4px;
+  padding: 28px 34px 26px 50px; /* キャラ文字のかぶりをなくす */
+  overflow: hidden;
+  /* だんだら模様 */
+  background-image:
+    linear-gradient(135deg, #4dd0e1 25%, transparent 25%),
+    linear-gradient(225deg, #4dd0e1 25%, transparent 25%);
+  background-position: bottom left;
+  background-repeat: repeat-x;
+  background-size: 28px 14px;
+}
+
+/* 右上に誠 */
+.vn-makoto-bg {
+  position: absolute;
+  right: 18px;
+  top: -12px;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 6.5rem;
+  font-weight: 900;
+  color: rgba(77, 208, 225, 0.12); /* 少し浅葱色 */
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
 }
 
 .vn-dialogue-text {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.7;
+  font-size: 1.12rem;
+  line-height: 1.75;
   font-weight: bold;
-  transform: skewX(8deg); /* 文字だけ傾き */
   min-height: 60px;
 }
 
 .vn-guide-hint {
+  position: relative;
+  z-index: 1;
   text-align: right;
   font-size: 0.78rem;
   color: #4dd0e1;
-  margin-top: 8px;
-  transform: skewX(8deg);
+  margin-top: 10px;
   animation: blinkHint 1.2s infinite;
 }
 
@@ -927,24 +959,29 @@ hr {
   50% { opacity: 0.35; }
 }
 
-/* スマホ*/
+/* スマホ画面向け調整 */
 @media (max-width: 700px) {
+  .vn-stage {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .vn-char-img {
-    width: 170px;
-    left: 2%;
-    bottom: 150px;
+    width: 150px;
+    margin-right: 0;
+    margin-bottom: -18px;
+    margin-left: 10px;
   }
   .vn-dialogue-wrap {
-    margin-left: 0;
-    width: 92vw;
+    width: 100%;
   }
   .vn-text-box {
-    padding: 22px 20px 14px;
+    padding: 22px 20px 24px;
   }
   .vn-dialogue-text {
     font-size: 1rem;
   }
-}/*ここまでキャラの会話用*/
+}
+
 
 /*use.html*/
 /* 画像や動画が画面幅を超えないようにする */
