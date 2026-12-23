@@ -901,7 +901,9 @@ function talkCharacter(skipAnalyze = false) {
 
   if (!code.trim()) {
     stepTag.textContent = '未入力';
-    msgBox.innerHTML = 'まずは上の黒い枠にC言語のコードを入力するべ（SAMPLEでも良い）';
+    msgBox.innerHTML = currentChar && currentChar.emptyMsg
+      ? currentChar.emptyMsg
+      : 'まずは上の枠にC言語のコードを入力してみよう（SAMPLEボタンでも可）';
     return;
   }
 
@@ -913,18 +915,18 @@ function talkCharacter(skipAnalyze = false) {
   //キャラの画像か解析のボタン押すと処理が変わるよ
   if (talkStep === 0) {
     stepTag.textContent = '1 / 3：コードの要約';
-    charImg.src = 'isaogorira1.png';
+    charImg.src = currentChar.defaultImg; // ← 選ばれたキャラの通常画像
     msgBox.innerHTML = latestSummaryData.summary;
     talkStep = 1;
   } else if (talkStep === 1) {
     stepTag.textContent = '2 / 3：処理の流れ';
-    charImg.src = 'uses/isaogorira2.png'; // 別画像
+    charImg.src = currentChar.altImg;     // ← 選ばれたキャラの別ポーズ
     msgBox.innerHTML = latestSummaryData.flow;
     talkStep = 2;
   } else {
     stepTag.textContent = '3 / 3：ミス・ヒント';
-    // ミスがある時は驚き/別画像にする
-    charImg.src = latestSummaryData.hasError ? 'uses/isaogorira2.png' : 'isaogorira1.png';
+    // ミスがある時は別ポーズ、ない通常画像
+    charImg.src = latestSummaryData.hasError ? currentChar.altImg : currentChar.defaultImg;
     msgBox.innerHTML = latestSummaryData.hint;
     talkStep = 0; // 要約に戻る
   }
