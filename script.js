@@ -954,13 +954,13 @@ const characters = [
   //山南用
   
   {
-    id: 'makoto',
-    name: '誠（マコト）',
+    id: 'yamanami',
+    name: '総長・山南 敬助',
     defaultImg: 'sanminahituji1.png',
     altImg: 'makoto2.png',
     greeting: 'こんにちは！コードを入力したら「キャラに聞く」を押してね！一緒に読み解こう！',
     lines: [
-      { text: 'わからないことがあったら、いつでも「詳細を見る」で1行ずつ確認してみてね。', img: 'makoto.png' },
+      { text: 'わからないことがあったら、いつでも「詳細を見る」で1行ずつ確認してみてね。', img: 'sanminahituji1.png' },
       { text: 'for文が二重になっているときは、外側のループが1回まわる間に内側が全部まわるんだよ！', img: 'makoto2.png' }
     ]
   }
