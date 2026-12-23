@@ -689,7 +689,7 @@ hr {
 
 /* キャラクターガイドエリア */
 .game-guide-section {
-  border: 2px solid #4dd0e1 !important;
+  border: 2px solid #00a3af !important;
 }
 
 .guide-main {
@@ -712,7 +712,7 @@ hr {
   height: 140px;
   flex-shrink: 0;
   background-color: #161819;
-  border: 3px solid #4dd0e1;
+  border: 3px solid #00a3af;
   border-radius: 14px;
   cursor: pointer;
   overflow: hidden;
@@ -767,7 +767,7 @@ hr {
 }
 
 .char-tag {
-  background-color: #4dd0e1;
+  background-color: #00a3af;
   color: #161819;
   font-weight: bold;
   font-size: 0.85rem;
@@ -776,7 +776,7 @@ hr {
 }
 
 .step-tag {
-  color: #4dd0e1;
+  color: #00a3af;
   font-size: 0.8rem;
   font-weight: bold;
 }
@@ -805,7 +805,7 @@ hr {
 }
 
 .game-btn.primary {
-  background-color: #4dd0e1;
+  background-color: #00a3af;
   color: #161819;
   border: none;
 }
@@ -816,8 +816,8 @@ hr {
 
 .game-btn.secondary {
   background-color: transparent;
-  color: #4dd0e1;
-  border: 2px solid #4dd0e1;
+  color: #00a3af;
+  border: 2px solid #00a3af;
 }
 
 .game-btn.secondary:hover {
@@ -866,7 +866,7 @@ hr {
   margin-bottom: -10px;
   z-index: 3;            /* 吹き出しより手前に表示 */
   pointer-events: none;
-  filter: drop-shadow(4px 4px 0 #4dd0e1);
+  filter: drop-shadow(4px 4px 0 #00a3af);
   animation: vnSlideUp 0.25s ease-out;
 }
 
@@ -895,7 +895,7 @@ hr {
   padding: 6px 26px 6px 38px;
   border: 3px solid #111111;
   border-bottom: none;
-  box-shadow: 0 0 0 2px #4dd0e1;
+  box-shadow: 0 0 0 2px #00a3af;
   margin-left: 25px;
   position: relative;
   z-index: 4;
@@ -907,14 +907,14 @@ hr {
   background-color: #0e1012;
   color: #ffffff;
   border: 3px solid #ffffff;
-  outline: 2px solid #4dd0e1;
+  outline: 2px solid #00a3af;
   border-radius: 4px;
   padding: 28px 34px 26px 50px; /* キャラ文字のかぶりをなくす */
   overflow: hidden;
   /* だんだら模様 */
   background-image:
-    linear-gradient(135deg, #4dd0e1 25%, transparent 25%),
-    linear-gradient(225deg, #4dd0e1 25%, transparent 25%);
+    linear-gradient(135deg, #00a3af 25%, transparent 25%),
+    linear-gradient(225deg, #00a3af 25%, transparent 25%);
   background-position: bottom left;
   background-repeat: repeat-x;
   background-size: 28px 14px;
@@ -950,7 +950,7 @@ hr {
   z-index: 1;
   text-align: right;
   font-size: 0.78rem;
-  color: #4dd0e1;
+  color: #00a3af;
   margin-top: 10px;
   animation: blinkHint 1.2s infinite;
 }
@@ -1065,7 +1065,7 @@ iframe {
 /* サンプル紹介を目立たせるボックス */
 .sample-guide-box {
   background-color: #161819; 
-  border: 2px solid #4dd0e1; 
+  border: 2px solid #00a3af; 
   border-radius: 12px;
   padding: 24px 28px;
   margin-top: 35px;
