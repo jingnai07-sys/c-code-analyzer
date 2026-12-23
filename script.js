@@ -933,6 +933,7 @@ function talkCharacter(skipAnalyze = false) {
 // キャラ画像クリック時のランダムセリフ 追加できる
  
 const characters = [
+  //近藤用
   {
     id: 'kondo',
     name: '局長・近藤 勇',
@@ -948,12 +949,12 @@ const characters = [
       { text: 'エラーが出ても落ち込むなべ！どこが間違っているか探すのも、立派な剣術（デバッグ）の修行だ！', img: 'uses/isaogorira2.png' }
     ]
   },
-  // 山南用
-  /*
+  //山南用
+  
   {
     id: 'makoto',
     name: '誠（マコト）',
-    defaultImg: 'makoto.png',
+    defaultImg: 'sanminahituji1.png',
     altImg: 'makoto2.png',
     greeting: 'こんにちは！コードを入力したら「キャラに聞く」を押してね！一緒に読み解こう！',
     lines: [
@@ -961,7 +962,7 @@ const characters = [
       { text: 'for文が二重になっているときは、外側のループが1回まわる間に内側が全部まわるんだよ！', img: 'makoto2.png' }
     ]
   }
-  */
+  
 ];
 
 let currentChar = null;
